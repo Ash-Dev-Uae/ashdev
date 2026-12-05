@@ -3,12 +3,37 @@ import {
   additionalStaffExperience,
   extras,
   profile,
+  projects,
   servers,
   stats,
 } from "@/lib/portfolio-data";
 import { buildSystemPrompt } from "@/lib/ash-prompt";
 
 describe("Confirmed experience", () => {
+  it.each([
+    { server: "Lock Down Jay", position: "Manager", members: "51", tier: "lead" },
+    { server: "BountySmp", position: "Manager", members: "40", tier: "lead" },
+  ])("includes $server with its confirmed Manager role and member count", (entry) => {
+    expect(servers.filter((server) => server.server === entry.server)).toEqual([entry]);
+    expect(buildSystemPrompt()).toContain(
+      `- ${entry.server}: Manager (${entry.members} members)`,
+    );
+  });
+  it("updates Team Rangers to 40 members without duplicating its Founder role", () => {
+    expect(servers.filter((server) => server.server === "Team Rangers")).toEqual([
+      { server: "Team Rangers", position: "Founder", members: "40", tier: "owner" },
+    ]);
+    expect(buildSystemPrompt()).toContain("- Team Rangers: Founder (40 members)");
+  });
+  it("keeps Team Rangers project membership consistent with its server entry", () => {
+    expect(projects.find((project) => project.name === "Team Rangers")?.meta).toBe(
+      "Founder · 40 members",
+    );
+  });
+  it("counts all nine listed server roles as featured staff roles", () => {
+    expect(servers).toHaveLength(9);
+    expect(stats.find((stat) => stat.label === "Featured staff roles")?.value).toBe(9);
+  });
   it.each([400, 90, 45])(
     "includes the %i-member server in the portfolio and AI context",
     (members) => {

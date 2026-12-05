@@ -1,4 +1,5 @@
 # Tasks
+- [x] Add Lock Down Jay and BountySmp Manager roles; update Team Rangers and its project to 40 members, with 9 featured roles.
 - [ ] Rebuild the portfolio around a premium charcoal, amber, and voxel-inspired visual system.
 - [ ] Recompose all sections while preserving confirmed content, terminal motion, projects, Discord contact, AshBot, and Arcade.
 - [ ] Verify desktop, tablet, and mobile layouts; run tests and resolve build errors.

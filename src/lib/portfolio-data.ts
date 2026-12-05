@@ -18,17 +18,19 @@ export type ServerRole = {
 
 export const servers: ServerRole[] = [
   { server: "eSports", position: "Staff Member", members: "1,500", tier: "staff" },
-  { server: "Team Rangers", position: "Founder", members: "39", tier: "owner" },
+  { server: "Team Rangers", position: "Founder", members: "40", tier: "owner" },
   { server: "Toxicity", position: "Admin", members: "30", tier: "lead" },
   { server: "Galaxy Network", position: "Head Manager", members: "20–30", tier: "lead" },
   { server: "StealCurse", position: "Manager", members: "9 regulars", tier: "lead" },
   { server: "StealSkill", position: "Junior Moderator", members: "20", tier: "staff" },
   { server: "BlameGens", position: "Owner", members: "10", tier: "owner" },
+  { server: "Lock Down Jay", position: "Manager", members: "51", tier: "lead" },
+  { server: "BountySmp", position: "Manager", members: "40", tier: "lead" },
 ];
 
 export const stats = [
   { value: 70, suffix: "+", label: "Servers worked with" },
-  { value: 7, suffix: "", label: "Featured staff roles" },
+  { value: 9, suffix: "", label: "Featured staff roles" },
   { value: 2, suffix: "", label: "Discord servers owned" },
   { value: 130, suffix: "+", label: "Members managed" },
 ];
@@ -79,7 +81,7 @@ export const projects = [
     name: "Team Rangers",
     category: "Community leadership",
     description: "A Discord server founded by Ash, with hands-on community and staff coordination.",
-    meta: "Founder · 39 members",
+    meta: "Founder · 40 members",
     href: "#experience",
     action: "View experience",
   },
